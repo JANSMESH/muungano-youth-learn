@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <title>Muungano Youth Learn</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      margin: 0;
+      background: #f4f4f4;
+    }
+
+    header {
+      background: #0b3d91;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    /* LOGIN BOX */
+    .login-box {
+      max-width: 350px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px gray;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+    }
+
+    button {
+      background: #0b3d91;
+      color: white;
+      padding: 10px;
+      border: none;
+      width: 100%;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    /* DASHBOARD */
+    .hidden {
+      display: none;
+    }
+
+    .card {
+      background: white;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 8px;
+      box-shadow: 0 0 5px #ccc;
+    }
+
+    nav {
+      background: #062a63;
+      padding: 10px;
+      text-align: center;
+    }
+
+    nav button {
+      margin: 5px;
+      padding: 10px;
+      border: none;
+      cursor: pointer;
+      background: white;
+      color: #062a63;
+      font-weight: bold;
+      border-radius: 5px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>MUUNGANO YOUTH LEARN</h1>
+  <p>Jifunze, Kua, Lete Mabadiliko</p>
+</header>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage" class="container">
+
+  <div class="login-box">
+    <h2>Ingia Kwenye Mafunzo</h2>
+
+    <input type="text" id="username" placeholder="Jina la mtumiaji">
+    <input type="password" id="password" placeholder="Nenosiri">
+
+    <button onclick="login()">Ingia</button>
+
+    <p id="error" style="color:red;"></p>
+  </div>
+
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="hidden">
+
+  <nav>
+    <button onclick="showSection('home')">Home</button>
+    <button onclick="showSection('courses')">Mafunzo</button>
+    <button onclick="logout()">Toka</button>
+  </nav>
+
+  <!-- HOME -->
+  <div id="home" class="container">
+    <h2>Karibu Kwenye Mfumo wa Mafunzo</h2>
+    <p>Hapa utajifunza kuhusu Muungano wa Tanzania na uongozi wa vijana.</p>
+  </div>
+
+  <!-- COURSES -->
+  <div id="courses" class="container hidden">
+
+    <h2>Mafunzo Yanayopatikana</h2>
+
+    <div class="card">
+      <h3>📘 Historia ya Muungano</h3>
+      <p>Jifunze jinsi Tanganyika na Zanzibar ziliungana mwaka 1964.</p>
+    </div>
+
+    <div class="card">
+      <h3>📘 Uongozi kwa Vijana</h3>
+      <p>Stadi za uongozi na maadili ya kijamii.</p>
+    </div>
+
+    <div class="card">
+      <h3>📘 Amani na Umoja</h3>
+      <p>Jinsi ya kudumisha amani katika jamii.</p>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function login() {
+  let user = document.getElementById("username").value;
+  let pass = document.getElementById("password").value;
+
+  if(user && pass) {
+    document.getElementById("loginPage").classList.add("hidden");
+    document.getElementById("dashboard").classList.remove("hidden");
+  } else {
+    document.getElementById("error").innerText = "Tafadhali jaza taarifa zote!";
+  }
+}
+
+function logout() {
+  document.getElementById("loginPage").classList.remove("hidden");
+  document.getElementById("dashboard").classList.add("hidden");
+}
+
+function showSection(section) {
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("courses").classList.add("hidden");
+
+  document.getElementById(section).classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
